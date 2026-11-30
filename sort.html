@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>清洗照片分類</title>
+<title>施工照片分類</title>
 <link rel="icon" href="icon.png">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0f1420);--card:light-dark(#fff,#1a2132);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#5b6476,#9aa3b5);--line:light-dark(#dde2ec,#2b3448);--blue:#1f4fbf;--yel:#ffc800;--red:#d33;--ok:#1a8a4a}
@@ -36,10 +36,10 @@ progress{width:100%;height:14px;margin:14px 0 6px}
 </head>
 <body>
 <main>
-<h1><i></i>清洗照片分類</h1>
+<h1><i></i>施工照片分類</h1>
 
 <div class="card">
-  <p>選一個放照片的資料夾，會依照水印上的「清洗前／清洗中／清洗後」，把照片<b>移到</b>同名的子資料夾。</p>
+  <p>選一個放照片的資料夾，會依照水印上的「清洗前／中／後」或「施工前／中／後」，把照片<b>移到</b>同名的子資料夾。</p>
   <p class="mute">認不出來的照片會放進「無法辨識」，請自己看一下再搬。照片只在這台電腦上處理，不會上傳。</p>
   <p id="unsup" class="mute" style="color:var(--red)" hidden>這個瀏覽器不支援選資料夾，請改用電腦版的 Chrome 或 Edge 開啟這個網頁。</p>
   <button class="go" id="go" disabled>辨識模型載入中…</button>
@@ -58,7 +58,7 @@ progress{width:100%;height:14px;margin:14px 0 6px}
 {
 const BASE='sort/';
 const EXTS=/\.(jpe?g|png)$/i;
-const CLASSES=['清洗前','清洗中','清洗後'],UNKNOWN='無法辨識';
+const CLASSES=['清洗前','清洗中','清洗後','施工前','施工中','施工後'],UNKNOWN='無法辨識';
 const AFTER=new Set([...'後后俊候复浚']); // 模型偏簡體，「後」常被讀成「后／俊」
 const $=id=>document.getElementById(id);
 
@@ -125,8 +125,8 @@ async function readText(src,ratio){const out=[];for(const b of await detect(src,
 
 function pick(text){
   let hit=null;
-  for(const m of text.matchAll(/清\s*洗\s*(\S)/g)){const c=m[1];
-    if(c==='前')hit='清洗前';else if(c==='中')hit='清洗中';else if(AFTER.has(c))hit='清洗後'}
+  for(const m of text.matchAll(/(清\s*洗|施\s*工)\s*(\S)/g)){const p=m[1][0]==='清'?'清洗':'施工',c=m[2];
+    if(c==='前')hit=p+'前';else if(c==='中')hit=p+'中';else if(AFTER.has(c))hit=p+'後'}
   return hit; // 進度列在最下面，取最後一個
 }
 

@@ -4,8 +4,8 @@
 
 網址：https://yongyi-lee.github.io/wm-camera/
 
-## 清洗照片分類（電腦版 Chrome / Edge）
+## 施工照片分類（電腦版 Chrome / Edge）
 
-選一個照片資料夾，依水印上的「清洗前／中／後」自動分到子資料夾，認不出來的放「無法辨識」。辨識在電腦本機跑（PaddleOCR PP-OCRv3 + onnxruntime-web），不會上傳。
+選一個照片資料夾，依水印上的「清洗前／中／後」或「施工前／中／後」自動分到子資料夾，認不出來的放「無法辨識」。辨識在電腦本機跑（PaddleOCR PP-OCRv3 + onnxruntime-web），不會上傳。
 
 網址：https://yongyi-lee.github.io/wm-camera/sort.html
